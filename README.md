@@ -1,134 +1,559 @@
-# ECHOTYPE — Definitive Typing Intelligence Edition
+<div align="center">
+
+# ⌨️ ECHOTYPE
+
+### Cinematic Typing Intelligence Studio
 
 *Every keystroke leaves a trace.*
 
-A cinematic typing laboratory built with plain HTML, CSS and JavaScript. It measures how you type, points out where you struggle using fixed rules, and builds practice from your own history. No frameworks, build step, dependencies, accounts or servers.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-**Live demo:** <https://sagnic05.github.io/ECHOTYPE/>
+![Version](https://img.shields.io/badge/Edition-Definitive-FFB347?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/Architecture-Vanilla_JS-F59E0B?style=for-the-badge)
+![Offline](https://img.shields.io/badge/Offline-Ready-blue?style=for-the-badge)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero-success?style=for-the-badge)
 
-## Screenshots
+[🚀 Launch Live Demo](https://sagnic05.github.io/ECHOTYPE/) · [📂 Source Code](https://github.com/sagnic05/ECHOTYPE) · [🐛 Report an Issue](https://github.com/sagnic05/ECHOTYPE/issues)
 
-Captured from the real app, using scripted typing at a human pace.
+</div>
 
-![Typing studio with live statistics and keyboard guide](assets/screenshots/studio.png)
-![Results screen with performance timeline](assets/screenshots/results.png)
-![Performance analytics](assets/screenshots/analytics.png)
-![Practice studio](assets/screenshots/practice.png)
-![Progress, daily challenge and achievements](assets/screenshots/progress.png)
+---
 
-## Features
+## 🌐 Live Experience
 
-**Modes**
-- Timed (15, 30, 60, 120 s) and word count (25, 50, 100)
-- Quote, Accuracy (the cursor waits for the right key), Sprint (10 words), Endurance (5 minutes), Adaptive (levels 1 to 5), Daily challenge, Custom text
+**Live Website:** https://sagnic05.github.io/ECHOTYPE/
 
-**Live feedback**
-- WPM, raw WPM, accuracy, consistency, correct and incorrect counts
-- Animated caret (line, block or underline), automatic scrolling, keystroke rhythm trace
-- On-screen keyboard (QWERTY, Dvorak, Colemak) showing the next key, hits, misses and a weak-key heatmap
+ECHOTYPE is a cinematic, browser-based typing laboratory that transforms ordinary typing practice into an interactive performance-training experience.
 
-**Typing intelligence (rule-based, not AI)**
-- Weak letters and letter pairs, slow keys, repeatedly missed words, accuracy and consistency checks
-- Recommended sessions you can start directly
+Beyond measuring typing speed, ECHOTYPE analyzes keystroke behavior, identifies weaknesses, generates personalized practice sessions, and tracks long-term improvement.
 
-**Practice studio** — weak keys, common words, programming terms, numbers and symbols, capitalization, punctuation, custom text, three difficulty levels
+Built entirely with **HTML, CSS and Vanilla JavaScript**, without frameworks, external APIs, subscriptions or backend infrastructure.
 
-**Analytics** — WPM, accuracy and consistency history, mode comparison, records per mode, 16-week activity calendar, heatmap, recent sessions
+---
 
-**Progress** — deterministic daily challenge with history and streaks, XP, levels, skill rating, 15 achievements, milestones
+## 📸 Screenshots
 
-**Settings** — font size and face, caret style, reduced motion, keyboard options, JSON export and import, reset with confirmation
+### Typing Studio
 
-## Keyboard shortcuts
+![Typing Studio](assets/screenshots/studio.png)
 
-| Keys | Action |
-| --- | --- |
-| `Tab` then `Enter` (from the typing field) | Restart |
-| `Ctrl`/`Cmd` + `Enter` | Start the clock, or restart |
-| `Esc` | Exit focus mode |
-| `Alt` + `P` | Pause or resume |
-| `Alt` + `F` | Focus mode |
-| `Alt` + `K` | Show or hide the keyboard |
-| `Alt` + `1`…`5` | Studio, Practice, Analytics, Progress, Settings |
+### Performance Results
 
-On macOS, `Alt` is the `Option` key.
+![Performance Results](assets/screenshots/results.png)
 
-## Calculations
+### Intelligence & Analytics
 
-| Measure | Definition |
-| --- | --- |
-| WPM | correct characters in the final text ÷ 5 ÷ minutes |
-| Raw WPM | all keystrokes (not Backspace) ÷ 5 ÷ minutes |
-| Accuracy | correct keystrokes ÷ all keystrokes; a fixed mistake still counts |
-| Consistency | 100 × (1 − standard deviation ÷ mean) of keystrokes per whole second, floored at 0; needs 3 s |
-| XP | (correct characters ÷ 5) × accuracy², +5 at 95% accuracy, +100 for the first daily completion each day |
+![Performance Analytics](assets/screenshots/analytics.png)
 
-Paused time is excluded. Gaps over 2 seconds are ignored when measuring slow keys. Runs under 10 keystrokes are not saved. Best and average figures use ranked modes only (everything except drills and custom text).
+### Practice Studio
 
-### Analysis rules
+![Practice Studio](assets/screenshots/practice.png)
 
-A key is *weak* after 8 presses with at least 5% missed; a pair after 5 with at least 8%. A key or pair is *slow* when it takes over 1.35× your median (with enough timed presses). Accuracy advice triggers below 95%, consistency advice below 60%.
+### Progress & Achievements
 
-## Architecture
+![Progress Dashboard](assets/screenshots/progress.png)
 
-The logic modules have no DOM access and are unit tested in Node. The view modules only render, and `app.js` connects them.
+---
 
+## ✨ Key Features
+
+### 🎯 Multiple Typing Modes
+
+| Mode | Description |
+|---|---|
+| Timed | 15, 30, 60 and 120-second typing tests |
+| Word Count | 25, 50 and 100-word challenges |
+| Quote | Practice natural sentences and quotations |
+| Accuracy | Advance only after typing the correct character |
+| Sprint | High-speed 10-word challenge |
+| Endurance | Five-minute sustained typing test |
+| Adaptive | Progressive difficulty across five levels |
+| Daily Challenge | Deterministic daily typing challenge |
+| Custom Text | Practice your own passages |
+
+---
+
+### ⚡ Real-Time Typing Intelligence
+
+Monitor your performance while typing with:
+
+- Words per minute (WPM)
+- Raw typing speed
+- Accuracy percentage
+- Typing consistency
+- Correct and incorrect keystroke counts
+- Keystroke rhythm visualization
+- Animated typing caret
+- Automatic text scrolling
+- Live keyboard feedback
+
+---
+
+### 🧠 Rule-Based Performance Analysis
+
+ECHOTYPE analyzes typing behavior to identify specific areas requiring improvement.
+
+- Weak letter detection
+- Problematic letter-pair analysis
+- Slow-key identification
+- Frequently mistyped words
+- Accuracy-based recommendations
+- Consistency evaluation
+- Personalized practice recommendations
+
+The intelligence engine operates locally using deterministic rules rather than external AI services.
+
+---
+
+### ⌨️ Interactive Keyboard Guide
+
+<details>
+<summary>Supported keyboard features</summary>
+
+- QWERTY layout
+- Dvorak layout
+- Colemak layout
+- Next-key highlighting
+- Correct-key feedback
+- Incorrect-key feedback
+- Weak-key heatmap
+- Keyboard visibility controls
+
+</details>
+
+---
+
+### 🏋️ Practice Studio
+
+Target specific weaknesses through focused training sessions.
+
+- Weak-key drills
+- Common English words
+- Programming terminology
+- Numbers and symbols
+- Capitalization exercises
+- Punctuation exercises
+- Custom text practice
+- Three difficulty levels
+
+---
+
+### 📊 Performance Analytics
+
+Track improvement through interactive visualizations and historical statistics.
+
+- WPM history
+- Accuracy trends
+- Consistency trends
+- Performance comparison across modes
+- Personal records
+- Recent typing sessions
+- Keyboard performance heatmap
+- 16-week activity calendar
+
+---
+
+### 🏆 Gamification & Progression
+
+Turn consistent typing practice into a rewarding experience.
+
+- Experience points (XP)
+- Level progression
+- Skill rating
+- Daily challenges
+- Challenge history
+- Activity streaks
+- 15 unlockable achievements
+- Performance milestones
+
+---
+
+### 🎨 Cinematic User Experience
+
+- Immersive visual identity
+- Animated interface transitions
+- Dynamic typing caret
+- Focus mode
+- Responsive layout
+- Keyboard-first navigation
+- Customizable typography
+- Reduced-motion support
+- Offline-ready experience
+
+---
+
+### ⚙️ Customization
+
+- Font size and typeface
+- Caret styles
+- Keyboard layouts
+- Keyboard visibility
+- Reduced-motion preferences
+- JSON data export and import
+- Confirmed data reset
+
+---
+
+## 📈 Performance Metrics
+
+| Metric | Calculation |
+|---|---|
+| WPM | Correct characters ÷ 5 ÷ minutes |
+| Raw WPM | Total keystrokes excluding Backspace ÷ 5 ÷ minutes |
+| Accuracy | Correct keystrokes ÷ total keystrokes |
+| Consistency | 100 × (1 − standard deviation ÷ mean) of per-second keystrokes |
+| XP | Correct characters ÷ 5 × accuracy², with bonuses |
+
+### XP Bonuses
+
+- **+5 XP** for achieving at least 95% accuracy.
+- **+100 XP** for the first daily challenge completion each day.
+
+### Intelligence Rules
+
+| Detection | Threshold |
+|---|---|
+| Weak Key | At least 8 presses with 5% or more missed |
+| Weak Pair | At least 5 occurrences with 8% or more missed |
+| Slow Key | More than 1.35× median timing, with sufficient data |
+| Accuracy Advice | Below 95% accuracy |
+| Consistency Advice | Below 60% consistency |
+
+Paused time is excluded from calculations. Corrected mistakes still contribute to accuracy statistics.
+
+---
+
+## 🛠️ Technology Stack
+
+<div align="center">
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Semantic application structure |
+| CSS3 | Cinematic styling and animations |
+| JavaScript ES Modules | Application logic and interactions |
+| SVG | Charts and data visualizations |
+| LocalStorage | Persistent local data |
+| Service Worker | Offline caching |
+| GitHub Pages | Static hosting |
+| Node.js | Automated unit testing |
+
+</div>
+
+**No React. No frameworks. No external APIs. No paid services.**
+
+---
+
+## 🏗️ System Architecture
+
+ECHOTYPE separates its core typing engine, intelligence layer, persistence system and presentation modules.
+
+```mermaid
+flowchart TD
+    A[User Input] --> B[Typing Engine]
+    B --> C[Performance Metrics]
+    C --> D[Intelligence Engine]
+    D --> E[Practice Recommendations]
+    C --> F[Progression Engine]
+    F --> G[XP, Levels and Achievements]
+    C --> H[Local Storage]
+    H --> I[Analytics Dashboard]
+    H --> J[Practice Studio]
+    E --> J
+    B --> K[Live Keyboard Guide]
 ```
-index.html            markup for all views
-sw.js                 offline cache
-css/                  style · animations · responsive
-js/
-  typing-engine.js    keystrokes, timing, metrics           (pure)
-  content.js          modes, drills, daily challenge        (pure)
-  wordbank.js         word bank and passages                (pure)
-  analysis.js         rule-based analysis                   (pure)
-  progression.js      XP, achievements, streaks             (pure)
-  storage.js          persistence, migration, import/export
-  charts.js           SVG charts
-  keyboard.js         keyboard guide and heatmap
-  results.js          results view
-  statistics.js       analytics view
-  practice.js         practice and progress views
-  app.js              test lifecycle, input, settings, shortcuts
-assets/               logo, favicon, screenshots
-tests/                unit and browser tests
+
+### Core Modules
+
+| Module | Responsibility |
+|---|---|
+| `typing-engine.js` | Keystroke processing and metric calculations |
+| `content.js` | Typing modes and daily challenges |
+| `wordbank.js` | Words and practice passages |
+| `analysis.js` | Rule-based performance intelligence |
+| `progression.js` | XP, levels, achievements and streaks |
+| `storage.js` | Persistence, migration and backup |
+| `charts.js` | SVG data visualization |
+| `keyboard.js` | Interactive keyboard and heatmap |
+| `results.js` | Session results |
+| `statistics.js` | Performance analytics |
+| `practice.js` | Practice and progression views |
+| `app.js` | Application orchestration |
+
+---
+
+## 📁 Project Structure
+
+```text
+ECHOTYPE/
+│
+├── index.html
+├── sw.js
+├── README.md
+├── TESTING.md
+├── LICENSE
+│
+├── assets/
+│   ├── screenshots/
+│   │   ├── studio.png
+│   │   ├── results.png
+│   │   ├── analytics.png
+│   │   ├── practice.png
+│   │   └── progress.png
+│   └── ...
+│
+├── css/
+│   └── ...
+│
+├── js/
+│   ├── app.js
+│   ├── typing-engine.js
+│   ├── content.js
+│   ├── wordbank.js
+│   ├── analysis.js
+│   ├── progression.js
+│   ├── storage.js
+│   ├── charts.js
+│   ├── keyboard.js
+│   ├── results.js
+│   ├── statistics.js
+│   └── practice.js
+│
+└── tests/
+    ├── Unit tests
+    └── Browser tests
 ```
 
-## Installation
+---
+
+## 🚀 Getting Started
+
+### Option 1 — Use the Live Website
+
+No installation required.
+
+**[Launch ECHOTYPE](https://sagnic05.github.io/ECHOTYPE/)**
+
+### Option 2 — Run Locally
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/sagnic05/ECHOTYPE.git
-cd ECHOTYPE
-python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. Opening `index.html` directly also works, without the offline cache.
+Navigate into the project:
 
-## Deploy to GitHub Pages
+```bash
+cd ECHOTYPE
+```
 
-1. Create a repository named `ECHOTYPE` and push these files to `main`, with `index.html` at the root.
-2. Go to **Settings → Pages → Build and deployment**.
-3. Choose **Deploy from a branch**, then `main` and `/ (root)`.
-4. After a short build, the site is served at <https://sagnic05.github.io/ECHOTYPE/>.
+Start a local server:
 
-All paths are relative. When you change files, bump `CACHE` in `sw.js` so old cached copies are cleared.
+```bash
+python -m http.server 8000
+```
 
-## Offline use
+Open your browser:
 
-After one visit over HTTPS or localhost, a service worker lets the app reload without a connection.
+```text
+http://localhost:8000
+```
 
-## Browser compatibility
+Alternatively, use the Live Server extension in VS Code.
 
-Tested automatically in Chromium only. It uses standard features (`<dialog>`, `ResizeObserver`, service workers, SVG) that current Firefox, Safari and Edge support, but those browsers and physical mobile keyboards have not been tested.
+---
 
-## Privacy and data
+## ⌨️ Keyboard Shortcuts
 
-Everything stays in your browser's LocalStorage: up to 300 sessions, totals, records, key statistics, mistyped words (which can include words from your custom text), settings and your custom passage. Nothing is sent anywhere. Clearing site data removes it, so export a backup if it matters. History from the first ECHOTYPE release is migrated automatically when served from the same address.
+| Shortcut | Action |
+|---|---|
+| `Ctrl/Cmd + Enter` | Start or restart |
+| `Alt + P` | Pause or resume |
+| `Alt + F` | Toggle focus mode |
+| `Alt + K` | Show or hide keyboard |
+| `Esc` | Exit focus mode |
+| `Alt + 1` | Typing Studio |
+| `Alt + 2` | Practice Studio |
+| `Alt + 3` | Analytics |
+| `Alt + 4` | Progress |
+| `Alt + 5` | Settings |
+| `Tab` → `Enter` | Restart from typing field |
 
-## Testing
+On macOS, use the Option key in place of Alt.
 
-See [TESTING.md](TESTING.md).
+---
 
-## License
+## 🌍 GitHub Pages Deployment
 
-MIT. See [LICENSE](LICENSE).
+ECHOTYPE is designed for static hosting.
+
+1. Fork or clone this repository.
+2. Navigate to **Settings → Pages**.
+3. Under Build and deployment, select **Deploy from a branch**.
+4. Select `main` and `/ (root)`.
+5. Save and wait for deployment.
+
+Your application will be available at:
+
+```text
+https://YOUR_USERNAME.github.io/ECHOTYPE/
+```
+
+All application paths are relative for GitHub Pages compatibility.
+
+When updating cached application files, increment the `CACHE` version in `sw.js`.
+
+---
+
+## 📡 Offline Support
+
+ECHOTYPE uses a service worker to support offline access.
+
+After the first successful visit over HTTPS or localhost, the application can be reopened without an internet connection.
+
+- Offline typing practice
+- Local performance tracking
+- Persistent progress
+- No external API dependency
+
+---
+
+## 🔒 Privacy & Data
+
+ECHOTYPE is designed around local-first data storage.
+
+The application stores the following information in your browser:
+
+- Typing session history
+- Personal records
+- Keystroke statistics
+- Mistyped words
+- XP and achievements
+- Challenge progress
+- User preferences
+- Custom practice passages
+
+### Privacy Principles
+
+- No account required
+- No authentication server
+- No external database
+- No analytics tracking
+- No cloud-based processing
+- No personal data uploads
+
+Data remains in the current browser's LocalStorage.
+
+Up to 300 typing sessions are retained. Users can export their data as JSON for backup.
+
+**Note:** Clearing browser site data will remove locally stored progress.
+
+---
+
+## 🧪 Testing
+
+The core logic modules are separated from the DOM to support automated testing.
+
+Testing covers:
+
+- Typing engine calculations
+- Performance metrics
+- Intelligence rules
+- Progression logic
+- Storage and migration
+- Browser interactions
+
+See [TESTING.md](TESTING.md) for testing instructions.
+
+---
+
+## 🌐 Browser Compatibility
+
+| Browser | Status |
+|---|---|
+| Chromium | Automatically tested |
+| Google Chrome | Chromium-based |
+| Microsoft Edge | Expected compatibility |
+| Firefox | Expected compatibility |
+| Safari | Expected compatibility |
+
+Automated testing has been performed in Chromium. Other browsers and physical mobile keyboards require additional verification.
+
+---
+
+## 🎯 Project Objectives
+
+ECHOTYPE was developed to demonstrate:
+
+- Advanced Vanilla JavaScript engineering
+- Real-time input processing
+- Performance metric computation
+- Modular application architecture
+- Rule-based intelligence systems
+- Interactive data visualization
+- Local-first application design
+- Progressive web technologies
+- Cinematic UI/UX development
+
+---
+
+## 🗺️ Future Roadmap
+
+- [ ] Expanded language support
+- [ ] Additional typing layouts
+- [ ] Advanced finger-placement visualization
+- [ ] Custom challenge sharing
+- [ ] Extended performance reports
+- [ ] Additional accessibility improvements
+- [ ] Cross-device progress synchronization
+- [ ] Multiplayer typing challenges
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions and improvements are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Open a pull request.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+See [LICENSE](LICENSE) for details.
+
+---
+
+## 👨‍💻 Author
+
+<div align="center">
+
+**Sagnic Bhattacharyya**
+
+BTech Computer Science & Engineering
+
+Software Developer | Creative Web Developer
+
+[![GitHub](https://img.shields.io/badge/GitHub-sagnic05-181717?style=for-the-badge&logo=github)](https://github.com/sagnic05)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://sagnic05.github.io/sagnic_portfolio2.0/)
+[![LeetCode](https://img.shields.io/badge/LeetCode-Sagnic05-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/Sagnic05/)
+
+---
+
+### ⭐ If you like ECHOTYPE, consider giving this repository a star.
+
+**Built with precision. Designed for performance.**
+
+*Every keystroke leaves a trace.*
+
+</div>
