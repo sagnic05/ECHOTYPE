@@ -1,0 +1,40 @@
+@media (max-width: 820px) {
+  .panels { grid-template-columns: 1fr; }
+  .facts, .facts.five, .facts.six { grid-template-columns: repeat(2, 1fr); }
+  .panels.even { grid-template-columns: 1fr; }
+  .quad { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .masthead, main, footer { width: calc(100% - 1.5rem); }
+  .masthead { flex-direction: column; }
+  main { padding: 1.2rem 0; }
+  .modes { margin-bottom: 1.2rem; gap: .4rem; }
+  .group button { min-height: 40px; min-width: 40px; }
+  .readout { gap: .6rem; justify-content: space-between; }
+  .stat-main { width: 100%; }
+  .stat-main .num { font-size: 2.8rem; }
+  .stat .num { font-size: 1.5rem; }
+  .stage { padding: 1rem; }
+  .window { font-size: calc(var(--type-size) * .77); }
+  .tab { padding: .4rem .35rem; font-size: .9rem; }
+  nav { gap: .15rem; }
+  .btn { min-height: 44px; }
+  .hint { display: none; }
+  .chart text { font-size: 20px; }
+  th, td { padding: .5rem .35rem; font-size: .88rem; }
+}
+
+/* Short screens, such as a phone with the keyboard open in focus mode */
+@media (max-height: 520px) {
+  .focus-mode main { justify-content: flex-start; padding-top: 3.8rem; }
+  .focus-mode .trace, .focus-mode .hint { display: none; }
+}
+
+@media (max-width: 420px) {
+  .quad { grid-template-columns: 1fr; }
+}
+
+@media (max-height: 520px) {
+  .focus-mode .keyboard-wrap, .focus-mode .mode-note { display: none; }
+}

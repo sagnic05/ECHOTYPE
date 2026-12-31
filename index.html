@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECHOTYPE — Definitive Typing Intelligence Edition</title>
+  <meta name="description" content="A cinematic typing studio. Every keystroke leaves a trace.">
+  <meta name="theme-color" content="#0E0B09">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead chrome">
+    <a class="brand" href="./" aria-label="ECHOTYPE home">
+      <img src="assets/logo.svg" alt="" width="42" height="42">
+      <span><strong class="wordmark" aria-hidden="true"><i style="--i:0">E</i><i style="--i:1">C</i><i style="--i:2">H</i><i style="--i:3">O</i><i style="--i:4">T</i><i style="--i:5">Y</i><i style="--i:6">P</i><i style="--i:7">E</i></strong><em>Every keystroke leaves a trace.</em></span>
+    </a>
+    <nav aria-label="Sections">
+      <button type="button" class="tab" data-view="studio" aria-current="page">Studio</button>
+      <button type="button" class="tab" data-view="practice">Practice</button>
+      <button type="button" class="tab" data-view="stats">Analytics</button>
+      <button type="button" class="tab" data-view="progress">Progress</button>
+      <button type="button" class="tab" data-view="settings">Settings</button>
+    </nav>
+  </header>
+
+  <button type="button" id="exitFocus" class="btn exit-focus" hidden>Exit focus <kbd>Esc</kbd></button>
+  <p id="storageWarning" class="warning" role="alert" hidden>Your browser is blocking storage. Results will last only until you close this page.</p>
+
+  <main id="main">
+    <!-- Studio -->
+    <section id="studio" class="view" aria-labelledby="studioTitle">
+      <h1 id="studioTitle" class="sr-only">Typing studio</h1>
+
+      <div class="modes chrome">
+        <div class="group" role="group" aria-label="Timed tests">
+          <span class="label">Time</span>
+          <button type="button" data-mode="t15" aria-label="15 second test">15s</button>
+          <button type="button" data-mode="t30" aria-label="30 second test">30s</button>
+          <button type="button" data-mode="t60" aria-label="60 second test">60s</button>
+          <button type="button" data-mode="t120" aria-label="120 second test">120s</button>
+        </div>
+        <div class="group" role="group" aria-label="Word count tests">
+          <span class="label">Words</span>
+          <button type="button" data-mode="w25" aria-label="25 word test">25</button>
+          <button type="button" data-mode="w50" aria-label="50 word test">50</button>
+          <button type="button" data-mode="w100" aria-label="100 word test">100</button>
+        </div>
+        <div class="group" role="group" aria-label="More modes">
+          <button type="button" data-mode="quote">Quote</button>
+          <button type="button" data-mode="accuracy">Accuracy</button>
+          <button type="button" data-mode="sprint">Sprint</button>
+          <button type="button" data-mode="endurance">Endurance</button>
+          <button type="button" data-mode="adaptive">Adaptive</button>
+          <button type="button" data-mode="daily">Daily</button>
+          <button type="button" data-mode="custom">Custom text</button>
+        </div>
+        <div class="group" role="group" aria-label="Text source" id="sourceGroup">
+          <span class="label">Script</span>
+          <button type="button" data-source="words">Word bank</button>
+          <button type="button" data-source="passages">Passages</button>
+        </div>
+      </div>
+
+      <p class="mode-note" id="modeNote"></p>
+
+      <div class="readout" aria-label="Live statistics">
+        <div class="stat stat-main"><span class="num" id="liveTime">30</span><span class="label" id="timeLabel">Seconds left</span></div>
+        <div class="stat"><span class="num" id="liveWpm">0</span><span class="label">WPM</span></div>
+        <div class="stat"><span class="num" id="liveRaw">0</span><span class="label">Raw</span></div>
+        <div class="stat"><span class="num" id="liveAcc">100%</span><span class="label">Accuracy</span></div>
+        <div class="stat"><span class="num" id="liveCons">—</span><span class="label">Consistency</span></div>
+        <div class="stat"><span class="num" id="liveCorrect">0</span><span class="label">Correct</span></div>
+        <div class="stat"><span class="num" id="liveWrong">0</span><span class="label">Incorrect</span></div>
+      </div>
+
+      <div class="progress" id="testProgress" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+
+      <div class="stage glass" id="stage">
+        <div class="window" id="textWindow" aria-hidden="true">
+          <div class="flow" id="flow"><span class="caret" id="caret"></span></div>
+        </div>
+        <textarea id="input" rows="1" aria-label="Typing field. Type the text shown; it is also available in the next paragraph." aria-describedby="targetText hint"
+          autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-gramm="false"></textarea>
+        <p id="targetText" class="sr-only"></p>
+        <button type="button" id="resumeOverlay" class="overlay" hidden><strong>Paused</strong><span>Click here to resume</span></button>
+      </div>
+
+      <div class="trace" id="trace" aria-hidden="true"></div>
+
+      <div class="controls">
+        <button type="button" class="btn primary" id="restartBtn">Restart</button>
+        <button type="button" class="btn" id="pauseBtn" disabled>Pause</button>
+        <button type="button" class="btn" id="focusBtn" aria-pressed="false">Focus mode</button>
+        <button type="button" class="btn" id="keyboardBtn" aria-pressed="true">Keyboard</button>
+      </div>
+
+      <div id="keyboardWrap" class="keyboard-wrap">
+        <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+        <button type="button" class="link" id="heatBtn" aria-pressed="false">Weak-key heatmap</button>
+      </div>
+
+      <p class="hint" id="hint">Start typing to begin. <kbd>Tab</kbd> then <kbd>Enter</kbd> restarts · <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd> starts or restarts</p>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="view" aria-labelledby="resultsTitle" hidden>
+      <p class="kicker" id="resultMode"></p>
+      <h2 id="resultsTitle" tabindex="-1">Your trace</h2>
+      <p class="badge" id="pbBadge"></p>
+      <p class="daily-note" id="dailyNote" hidden></p>
+
+      <div class="hero-scores">
+        <div><span class="big" id="rWpm">0</span><span class="label">Words per minute</span></div>
+        <div><span class="big" id="rAcc">0%</span><span class="label">Accuracy</span></div>
+      </div>
+
+      <dl class="facts six">
+        <div><dt>Raw WPM</dt><dd id="rRaw"></dd></div>
+        <div><dt>Consistency</dt><dd id="rCons"></dd></div>
+        <div><dt>Total characters</dt><dd id="rTotal"></dd></div>
+        <div><dt>Correct</dt><dd id="rCorrect"></dd></div>
+        <div><dt>Incorrect</dt><dd id="rWrong"></dd></div>
+        <div><dt>Time taken</dt><dd id="rTime"></dd></div>
+      </dl>
+
+      <div class="panels">
+        <figure class="glass panel">
+          <figcaption>Performance timeline <small>solid: WPM · faint: raw per second</small></figcaption>
+          <svg id="chart" class="chart"></svg>
+        </figure>
+        <div class="glass panel">
+          <h3>Accuracy breakdown</h3>
+          <div class="split" id="split" aria-hidden="true"><i></i><i></i></div>
+          <dl class="lines">
+            <div><dt>Correct keystrokes</dt><dd id="bGood"></dd></div>
+            <div><dt>Mistaken keystrokes</dt><dd id="bBad"></dd></div>
+            <div><dt>Mistakes you fixed</dt><dd id="bFixed"></dd></div>
+            <div><dt>Mistakes left in text</dt><dd id="bLeft"></dd></div>
+          </dl>
+          <h4>Most missed</h4>
+          <ul class="missed" id="missed"></ul>
+        </div>
+      </div>
+
+      <div class="panels even">
+        <div class="glass panel">
+          <h3>Comparison</h3>
+          <dl class="lines" id="compare"></dl>
+        </div>
+        <div class="glass panel">
+          <h3 id="xpEarned"></h3>
+          <p id="xpLevel"></p>
+          <div class="progress"><i id="xpBar"></i></div>
+          <ul class="missed" id="unlocks"></ul>
+        </div>
+      </div>
+
+      <div class="glass panel next-up">
+        <div><p class="kicker">Recommended next</p><h3 id="nextTitle"></h3><p id="nextWhy"></p></div>
+        <button type="button" class="btn" id="nextBtn">Start recommended practice</button>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn primary" id="retryBtn">Retry same text</button>
+        <button type="button" class="btn" id="newBtn">New test</button>
+      </div>
+    </section>
+
+    <!-- Practice studio -->
+    <section id="practice" class="view" aria-labelledby="practiceTitle" hidden>
+      <p class="kicker">Rehearsal room</p>
+      <h2 id="practiceTitle" tabindex="-1">Practice studio</h2>
+      <p class="note">Recommendations are fixed rules applied to your saved results. They are not AI.</p>
+      <h3 class="section">Recommended for you</h3>
+      <div class="cards" id="recommendations"></div>
+      <h3 class="section">Drills</h3>
+      <div class="group inline" role="group" aria-label="Difficulty">
+        <span class="label">Difficulty</span>
+        <button type="button" data-difficulty="1">Easy</button>
+        <button type="button" data-difficulty="2">Medium</button>
+        <button type="button" data-difficulty="3">Hard</button>
+      </div>
+      <p class="note" id="focusKeys"></p>
+      <div class="cards" id="drills"></div>
+    </section>
+
+    <!-- Analytics -->
+    <section id="stats" class="view" aria-labelledby="statsTitle" hidden>
+      <p class="kicker">The archive</p>
+      <h2 id="statsTitle" tabindex="-1">Performance analytics</h2>
+      <p class="note">Ranked means every mode except drills and custom text. Only ranked tests count toward the best and average figures.</p>
+
+      <dl class="facts five">
+        <div><dt>Best WPM</dt><dd id="sBest"></dd></div>
+        <div><dt>Best accuracy</dt><dd id="sAcc"></dd></div>
+        <div><dt>Average WPM</dt><dd id="sAvg"></dd></div>
+        <div><dt>Completed tests</dt><dd id="sTests"></dd></div>
+        <div><dt>Characters typed</dt><dd id="sChars"></dd></div>
+      </dl>
+
+      <div class="glass panel">
+        <h3>Typing intelligence <small>rule-based</small></h3>
+        <ul class="insights" id="insights"></ul>
+        <div class="quad">
+          <div><h4>Weak keys</h4><ul class="missed" id="weakKeys"></ul></div>
+          <div><h4>Weak combinations</h4><ul class="missed" id="weakPairs"></ul></div>
+          <div><h4>Slow patterns</h4><ul class="missed" id="slowPairs"></ul></div>
+          <div><h4>Repeated mistakes</h4><ul class="missed" id="badWords"></ul></div>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <h3>Mistake heatmap</h3>
+        <p class="label">Brighter keys are missed more often. Keys need at least four presses.</p>
+        <div class="keyboard" id="heatKeyboard" aria-hidden="true"></div>
+      </div>
+
+      <label class="select">Graphs show <select id="chartMode"></select></label>
+      <p class="note" id="improvement"></p>
+      <div class="panels even">
+        <figure class="glass panel"><figcaption>WPM history</figcaption><svg id="wpmChart" class="chart"></svg></figure>
+        <figure class="glass panel"><figcaption>Accuracy history</figcaption><svg id="accChart" class="chart"></svg></figure>
+        <figure class="glass panel"><figcaption>Consistency history</figcaption><svg id="consChart" class="chart"></svg></figure>
+        <figure class="glass panel"><figcaption>Average WPM by mode</figcaption><svg id="compareChart" class="chart"></svg></figure>
+      </div>
+      <figure class="glass panel"><figcaption>Daily activity <small>last 16 weeks</small></figcaption><svg id="activity" class="activity"></svg></figure>
+
+      <div class="glass panel">
+        <h3>Mode comparison</h3>
+        <div class="scroll" tabindex="0"><table>
+          <thead><tr><th scope="col">Mode</th><th scope="col">Runs</th><th scope="col">Avg WPM</th><th scope="col">Avg accuracy</th><th scope="col">Consistency</th></tr></thead>
+          <tbody id="modeCompare"></tbody>
+        </table></div>
+      </div>
+
+      <div class="glass panel">
+        <h3>Personal records</h3>
+        <div class="scroll" tabindex="0"><table>
+          <thead><tr><th scope="col">Mode</th><th scope="col">WPM</th><th scope="col">Accuracy</th><th scope="col">Date</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table></div>
+      </div>
+
+      <div class="glass panel">
+        <h3>Recent sessions</h3>
+        <div class="scroll" tabindex="0"><table>
+          <thead><tr><th scope="col">When</th><th scope="col">Mode</th><th scope="col">WPM</th><th scope="col">Raw</th><th scope="col">Accuracy</th><th scope="col">Consistency</th><th scope="col">Time</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table></div>
+      </div>
+
+      <div class="controls"><button type="button" class="btn danger" id="clearBtn">Clear history</button></div>
+    </section>
+
+    <!-- Progress -->
+    <section id="progress" class="view" aria-labelledby="progressTitle" hidden>
+      <p class="kicker">Your story so far</p>
+      <h2 id="progressTitle" tabindex="-1">Progress</h2>
+      <div class="panels even">
+        <div class="glass panel">
+          <p class="kicker">Today's challenge</p>
+          <h3 id="dailyName"></h3>
+          <p id="dailyGoal"></p>
+          <p class="status" id="dailyStatus"></p>
+          <p class="label" id="dailyStreak"></p>
+          <button type="button" class="btn primary" id="dailyBtn">Play today's challenge</button>
+        </div>
+        <div class="glass panel">
+          <h3 id="levelName"></h3>
+          <p id="levelXp"></p>
+          <div class="progress"><i id="levelBar"></i></div>
+          <p class="status" id="skillName"></p>
+          <p class="label" id="skillNote"></p>
+        </div>
+      </div>
+      <h3 class="section">Achievements</h3>
+      <ul class="badges" id="badges"></ul>
+      <div class="glass panel"><h3>Milestones</h3><ul class="milestones" id="milestones"></ul></div>
+      <div class="glass panel">
+        <h3>Challenge history</h3>
+        <div class="scroll" tabindex="0"><table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Challenge</th><th scope="col">WPM</th><th scope="col">Accuracy</th><th scope="col">Status</th></tr></thead>
+          <tbody id="dailyHistory"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="view" aria-labelledby="settingsTitle" hidden>
+      <p class="kicker">The control room</p>
+      <h2 id="settingsTitle" tabindex="-1">Settings</h2>
+      <div class="glass panel form">
+        <label>Font size <select data-setting="fontSize"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
+        <label>Typing font <select data-setting="font"><option value="serif">Editorial serif</option><option value="sans">Clean sans</option><option value="mono">Monospace</option></select></label>
+        <label>Caret style <select data-setting="caret"><option value="line">Line</option><option value="block">Block</option><option value="underline">Underline</option></select></label>
+        <label>Motion <select data-setting="motion"><option value="system">Follow system</option><option value="reduce">Reduce motion</option></select></label>
+        <label>Keyboard guide layout <select data-setting="layout"><option value="qwerty">QWERTY</option><option value="dvorak">Dvorak</option><option value="colemak">Colemak</option></select></label>
+        <label class="check"><input type="checkbox" data-setting="keyboard"> Show on-screen keyboard</label>
+        <label class="check"><input type="checkbox" data-setting="heat"> Colour weak keys on it</label>
+        <p class="label">The layout changes the guide only. It does not remap what you type.</p>
+      </div>
+      <div class="glass panel">
+        <h3>Your data</h3>
+        <p>Export a JSON backup, or restore one. Importing replaces what is stored here.</p>
+        <div class="controls">
+          <button type="button" class="btn" id="exportBtn">Export JSON</button>
+          <button type="button" class="btn" id="importBtn">Import JSON</button>
+          <button type="button" class="btn danger" id="resetBtn">Reset statistics</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <p class="status" id="dataNote" role="status"></p>
+      </div>
+      <div class="glass panel">
+        <h3>Shortcuts</h3>
+        <dl class="lines">
+          <div><dt><kbd>Tab</kbd> then <kbd>Enter</kbd></dt><dd>Restart from the typing field</dd></div>
+          <div><dt><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></dt><dd>Start or restart</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Exit focus mode</dd></div>
+          <div><dt><kbd>Alt</kbd> + <kbd>P</kbd></dt><dd>Pause or resume</dd></div>
+          <div><dt><kbd>Alt</kbd> + <kbd>F</kbd></dt><dd>Focus mode</dd></div>
+          <div><dt><kbd>Alt</kbd> + <kbd>K</kbd></dt><dd>Show or hide keyboard</dd></div>
+          <div><dt><kbd>Alt</kbd> + <kbd>1</kbd>–<kbd>5</kbd></dt><dd>Switch sections</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="customDialog" aria-labelledby="customTitle">
+    <form method="dialog">
+      <h2 id="customTitle">Your own script</h2>
+      <label for="customText">Text to practise (10 to 5,000 characters)</label>
+      <textarea id="customText" rows="8" maxlength="5000"></textarea>
+      <p class="error" id="customError" role="alert"></p>
+      <div class="controls">
+        <button type="submit" class="btn primary" id="useCustom" value="use">Use this text</button>
+        <button type="submit" class="btn" value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <form method="dialog">
+      <h2 id="confirmTitle">Clear all history?</h2>
+      <p id="confirmText">This permanently deletes your test history, records and totals from this browser.</p>
+      <div class="controls">
+        <button type="submit" class="btn" value="cancel" autofocus>Keep my history</button>
+        <button type="submit" class="btn danger" value="clear">Delete everything</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="importDialog" aria-labelledby="importTitle" aria-describedby="importText">
+    <form method="dialog">
+      <h2 id="importTitle">Replace your statistics?</h2>
+      <p id="importText"></p>
+      <div class="controls">
+        <button type="submit" class="btn" value="cancel" autofocus>Cancel import</button>
+        <button type="submit" class="btn primary" value="import">Replace with file</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="chrome">Your results stay in this browser.</footer>
+  <div class="sr-only" role="status" aria-live="polite" id="announcer"></div>
+  <noscript><p class="warning">ECHOTYPE needs JavaScript to run.</p></noscript>
+
+  <script src="js/wordbank.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/typing-engine.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/statistics.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+.tab, .btn, .group button { transition: background-color .2s, color .2s, border-color .2s, box-shadow .25s, transform .12s; }
+.btn:not(:disabled):active, .group button:active { transform: scale(.96); }
+.progress i { transition: transform .12s linear; }
+.flow { transition: transform .28s ease; }
+.caret { transition: transform .09s ease-out; animation: blink 1.1s ease-in-out infinite; }
+.typing .caret { animation: none; }
+.ch.ok { animation: echo .5s ease-out; }
+.view { animation: rise .45s ease both; }
+.window { animation: fade .5s ease; }
+.window.swap { animation-name: fade-again; }
+#results .facts, #results .panels { animation: rise .6s .15s ease both; }
+.badge.best { animation: glow 1.4s ease 2; }
+#chart .line { stroke-dasharray: 1; animation: draw 1s .25s ease both; }
+dialog[open] { animation: rise .25s ease; }
+
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes echo { from { text-shadow: 0 0 14px var(--amber); } to { text-shadow: 0 0 0 transparent; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes fade-again { from { opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes glow { 50% { box-shadow: 0 0 60px rgba(242, 184, 102, .85); } }
+
+.key { transition: background-color .15s, box-shadow .2s, transform .08s; }
+.ambient { animation: drift 40s ease-in-out infinite alternate; }
+.is-typing .ambient { animation-play-state: paused; }
+.wordmark i { animation: wave 1.2s ease-in-out calc(var(--i) * .08s) 1; }
+.brand:hover .wordmark i { animation-name: wave-again; }
+.badge-card { transition: transform .2s; }
+.badge-card.got:hover { transform: translateY(-2px); }
+@keyframes drift { to { transform: translate(5vmax, -3vmax); } }
+@keyframes wave { 40% { transform: translateY(-6px); color: var(--amber); } }
+@keyframes wave-again { 40% { transform: translateY(-6px); color: var(--amber); } }
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation: none !important; transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
